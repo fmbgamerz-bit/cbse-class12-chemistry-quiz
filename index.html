@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 12 Chemistry — Interactive MCQ Quiz</title>
+  <meta name="description" content="Free interactive CBSE Class 12 Chemistry MCQ online quiz with all 10 chapters (20 marks each), full 200-mark mock test, timer, instant practice mode, and CSV score analysis." />
+  <meta property="og:title" content="CBSE Class 12 Chemistry — Interactive MCQ Quiz (200 Marks)" />
+  <meta property="og:description" content="10 Chapters × 20 MCQs each. Practice Mode, Exam Mode with timer, Chapter-wise analysis & downloadable CSV results." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
+    .chem-text { white-space: pre-line; line-height: 1.55; }
+    .palette-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .palette-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #1e293b;
+        --card: #111827;
+        --border: #334155;
+        --card-border: #334155;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm shrink-0">C₁₂</span>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">CBSE Class 12 Chemistry Quiz</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">10 Chapters × 20 MCQs = 200 Marks • Board PYQs (Cleaned &amp; Verified)</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="navHomeBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition font-medium">Chapters</button>
+        <button id="navHistoryBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition font-medium">
+          History <span id="historyBadge" class="ml-1 font-mono tabular-nums text-[var(--muted-foreground)]">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-[var(--card)] border border-[var(--primary)] text-[var(--foreground)] shadow-lg rounded-lg px-4 py-2.5 text-xs font-medium"></div>
+
+    <!-- HOME VIEW -->
+    <main id="viewHome" class="space-y-4">
+      <!-- Student Details & Mode -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">Student Details &amp; Quiz Mode</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Naam aur Roll Number bharein — result automatically save aur CSV mein export hoga.</p>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs">
+            <button id="modeExamBtn" type="button" class="px-3 py-1.5 rounded-md font-medium transition">Exam Mode</button>
+            <button id="modePracticeBtn" type="button" class="px-3 py-1.5 rounded-md font-medium transition">Practice Mode</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="block text-xs space-y-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Student Name (बच्चे का नाम) *</span>
+            <input id="studentName" type="text" placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+          <label class="block text-xs space-y-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Roll Number (रोल नंबर) *</span>
+            <input id="studentRoll" type="text" placeholder="e.g. 12A-07" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+          <label class="block text-xs space-y-1">
+            <span class="text-[var(--muted-foreground)] font-medium">Class / Section</span>
+            <input id="studentClass" type="text" placeholder="e.g. 12-A (Science)" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+        </div>
+        <p id="modeHint" class="text-xs text-[var(--muted-foreground)]"></p>
+      </section>
+
+      <!-- Full 200-Mark Test Banner -->
+      <section class="bg-[var(--card)] border border-[var(--primary)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)]">
+            <span>GRAND MOCK TEST</span>
+            <span>•</span>
+            <span>ALL 10 CHAPTERS</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold">Complete 200 MCQ Test (200 Marks)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">180 min timer • Chapter-wise breakdown &amp; instant score analysis after submission</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none mr-1">
+            <input id="shuffleOpt" type="checkbox" class="accent-[var(--primary)]" />
+            Shuffle Qs
+          </label>
+          <button id="startFullBtn" type="button" class="px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+            Start 200-Mark Test →
+          </button>
+        </div>
+      </section>
+
+      <!-- 10 Chapter-Wise 20-Mark Tests -->
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-semibold">10 Chapter-Wise Tests (20 Marks Each)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">20 min timer per chapter • 1 mark each • No negative marking</span>
+        </div>
+        <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </section>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <main id="viewQuiz" class="hidden space-y-3">
+      <!-- Sticky Quiz Bar -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="quizTitle" class="text-sm font-semibold truncate"></p>
+            <p id="quizMeta" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="timerChip" class="font-mono tabular-nums text-xs font-semibold px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)]">20:00</span>
+            <button id="togglePaletteBtn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition">Palette</button>
+            <button id="openSubmitModalBtn" type="button" class="px-3 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">Submit</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+          <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="statsInline" class="font-mono tabular-nums"></span>
+          <span id="unitPill" class="px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] truncate max-w-full"></span>
+        </div>
+      </section>
+
+      <!-- Question Palette (toggleable on mobile, always accessible) -->
+      <section id="palettePanel" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold">Question Palette (Jump to any question)</span>
+          <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--success)]"></span>Answered</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)]"></span>Marked</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-[var(--border)] bg-[var(--content)]"></span>Unanswered</span>
+          </div>
+        </div>
+        <div id="paletteGrid" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto palette-scroll"></div>
+      </section>
+
+      <!-- Question Card -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1.5 min-w-0">
+            <span id="qBadge" class="inline-block text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Q1 / 20</span>
+            <h2 id="qText" class="text-sm sm:text-base font-medium chem-text"></h2>
+          </div>
+          <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">+1 mark</span>
+        </div>
+
+        <div id="optionsList" class="space-y-2.5"></div>
+
+        <div id="practiceFeedback" class="hidden rounded-lg px-3 py-2 text-xs font-medium border"></div>
+
+        <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition disabled:opacity-40">← Prev</button>
+            <button id="clearAnsBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">Clear</button>
+          </div>
+          <button id="markBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--warning)] text-xs font-medium transition">Mark for Review</button>
+          <button id="nextBtn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">Next →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- SUBMIT CONFIRM MODAL -->
+    <div id="submitModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.45);">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-sm w-full p-5 space-y-4 shadow-xl">
+        <div class="space-y-1">
+          <h3 class="text-base font-bold">Submit Test?</h3>
+          <p id="submitSummaryText" class="text-xs text-[var(--muted-foreground)]"></p>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancelSubmitBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] text-xs font-medium">Keep Solving</button>
+          <button id="confirmSubmitBtn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Yes, Submit &amp; Analyse</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT & ANALYSIS VIEW -->
+    <main id="viewResult" class="hidden space-y-4">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1 min-w-0">
+            <p class="text-xs font-semibold text-[var(--primary)]">RESULT &amp; PERFORMANCE ANALYSIS</p>
+            <h2 id="resTitle" class="text-lg sm:text-xl font-bold"></h2>
+            <p id="resStudentMeta" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="resScoreBig" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums"></div>
+            <div id="resGradeBadge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Correct</p>
+            <p id="kpiCorrect" class="text-lg font-bold font-mono tabular-nums text-[var(--success)]">0</p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Wrong</p>
+            <p id="kpiWrong" class="text-lg font-bold font-mono tabular-nums text-[var(--error)]">0</p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Skipped</p>
+            <p id="kpiSkipped" class="text-lg font-bold font-mono tabular-nums text-[var(--warning)]">0</p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Time Taken</p>
+            <p id="kpiTime" class="text-lg font-bold font-mono tabular-nums">0m 0s</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-2 pt-1 no-print">
+          <button id="exportCsvBtn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition">Download CSV (Excel/Sheets)</button>
+          <button id="copySummaryBtn" type="button" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition">Copy Summary (WhatsApp)</button>
+          <button id="printBtn" type="button" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] transition">Print / Save PDF</button>
+          <button id="retakeBtn" type="button" class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)] transition">Retake Test</button>
+        </div>
+      </section>
+
+      <!-- Chapter Breakdown Chart -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Chapter-Wise Analysis</h3>
+          <span id="weakAreaHint" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="chapterBreakdown" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Filterable Answer Review -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Answer Review</h3>
+          <div class="flex items-center gap-1.5 text-xs overflow-x-auto no-print">
+            <button data-filter="all" class="rev-filter px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-medium whitespace-nowrap">All</button>
+            <button data-filter="wrong" class="rev-filter px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-medium whitespace-nowrap">Wrong</button>
+            <button data-filter="skipped" class="rev-filter px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-medium whitespace-nowrap">Skipped</button>
+            <button data-filter="marked" class="rev-filter px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] font-medium whitespace-nowrap">Marked</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3"></div>
+      </section>
+    </main>
+
+    <!-- HISTORY VIEW (TEACHER ANALYSIS) -->
+    <main id="viewHistory" class="hidden space-y-4">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">Saved Attempts &amp; Teacher Analysis</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Is browser/device par diye gaye saare tests ka record aur aggregate summary.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button id="exportAllHistoryBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition">Export All CSV</button>
+            <button id="clearHistoryBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--error)] transition">Clear History</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Total Attempts</p>
+            <p id="histTotal" class="text-lg font-bold font-mono tabular-nums">0</p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Avg Score %</p>
+            <p id="histAvg" class="text-lg font-bold font-mono tabular-nums">0%</p>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--muted-foreground)]">Highest %</p>
+            <p id="histBest" class="text-lg font-bold font-mono tabular-nums text-[var(--success)]">0%</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Date</th>
+                <th class="py-2 pr-3 font-medium">Student (Roll)</th>
+                <th class="py-2 pr-3 font-medium">Test</th>
+                <th class="py-2 pr-3 font-medium">Mode</th>
+                <th class="py-2 pr-3 font-medium text-right">Score</th>
+                <th class="py-2 font-medium text-right">%</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+          <p id="historyEmpty" class="text-xs text-[var(--muted-foreground)] py-6 text-center">Abhi koi test attempt save nahi hua hai. Koi bhi chapter test ya full test start karein!</p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    const CHEM_DATA = [{"num":1,"unit":"Unit 1: Solutions","short":"Solutions","mcqs":[{"q":"Solubility of gas in liquid decreases with increase in","opts":["Pressure","Temperature","Volume","Number of solute molecules"],"ans":1},{"q":"Which of the following aqueous solutions will have the highest boiling point?","opts":["1.0 M KCl","1.0 M K₂ SO₄","2.0 M KCl","2.0 M K₂ SO₄"],"ans":3},{"q":"A compound undergoes complete tetramerization in a given organic solvent. The van't Hoff factor 'i' is:","opts":["4.0","0.25","0.125","2.0"],"ans":1},{"q":"A solution that obeys Raoult's law is called:","opts":["a non-ideal solution","a molar solution","an ideal solution","a saturated solution"],"ans":2},{"q":"Which one of the following pairs will not form an ideal solution?","opts":["Benzene and Toluene","Nitric acid and Water","Hexane and Heptane","Ethyl chloride and Ethyl bromide"],"ans":1},{"q":"Value of Henry's constant (K_H):","opts":["increases with decrease in temperature.","decreases with increase in temperature.","increases with increase in temperature.","remains constant."],"ans":2},{"q":"The osmotic pressure of a solution increases if the:","opts":["number of solute molecules is increased","temperature is decreased","volume is increased","number of solute molecules is decreased"],"ans":0},{"q":"The colligative property used for the determination of molar mass of polymers and proteins is:","opts":["Osmotic pressure","Depression in freezing point","Relative lowering in vapour pressure","Elevation in boiling point"],"ans":0},{"q":"Low concentration of oxygen in the blood and tissues of people living at high altitude is due to:","opts":["high atmospheric pressure","low temperature","low atmospheric pressure","both low temperature and high atmospheric pressure"],"ans":2},{"q":"An azeotropic mixture of two liquids will have a boiling point lower than either of the two liquids when it","opts":["shows a negative deviation from Raoult's law","forms an ideal solution","shows a positive deviation from Raoult's law","is saturated"],"ans":2},{"q":"An azeotropic mixture of two liquids has a boiling point higher than either of the two liquids when it:","opts":["shows large negative deviation from Raoult's law","shows no deviation from Raoult's law","shows large positive deviation from Raoult's law","obeys Raoult's law"],"ans":0},{"q":"On dissolving ammonium chloride in water at room temperature, the solution feels cool to touch. Under which of the following conditions does salt dissolve faster?","opts":["Powdered salt in cold water","Powdered salt in hot water","Salt crystals in cold water","Salt crystals in hot water"],"ans":1},{"q":"1 mole of liquid A and 2 moles of liquid B make a solution having a total vapour pressure 40 torr. The vapour pressure of pure A and pure B are 45 torr and 30 torr respectively. The above solution","opts":["is an ideal solution.","shows positive deviation.","shows negative deviation.","is a maximum boiling azeotrope."],"ans":1},{"q":"Van't Hoff factor values for KCl and K₂ SO₄ respectively are:","opts":["1 and 2","2 and 3","2 and 2","2 and 4"],"ans":1},{"q":"The van't Hoff factor of a solute that associates (dimerises) in solution is 0.54. Its degree of association is:","opts":["0.54","0.46","0.92","0.27"],"ans":2},{"q":"The system that forms maximum boiling azeotrope is:","opts":["CS₂ and acetone","Benzene and toluene","Ethanol and acetone","Chloroform and acetone"],"ans":3},{"q":"On mixing 30 mL of acetone with 20 mL of chloroform, the total volume of solution is:","opts":["equal to 10 mL","less than 50 mL","greater than 50 mL","equal to 50 mL"],"ans":1},{"q":"For an electrolyte undergoing association in a solvent, the van't Hoff factor:","opts":["is always greater than one","has negative value","has zero value","is always less than one"],"ans":3},{"q":"The relative lowering of vapour pressure of an aqueous solution containing non-volatile solute is 0.0225. The mole fraction of the non-volatile solute is:","opts":["0.80","0.725","0.15","0.0225"],"ans":3},{"q":"Which of the following solutions will have the highest boiling point in water?","opts":["1% KCl","1% glucose","1% urea","1% CaCl₂"],"ans":3}]},{"num":2,"unit":"Unit 2: Electrochemistry","short":"Electrochemistry","mcqs":[{"q":"The products of the electrolysis of aqueous NaCl are:","opts":["H₂ and O₂","H₂, Cl₂ and NaOH","H₂, O₂ and Na","O₂ and NaOH"],"ans":1},{"q":"Which of the following cells is not rechargeable?","opts":["Dry cell","Lead storage battery","Ni–Cd battery","Lithium-ion battery"],"ans":0},{"q":"A galvanic cell can behave like an electrolytic cell when","opts":["E_cell = E_ext","E_ext > E_cell","E_cell > E_ext","E_cell = 0"],"ans":1},{"q":"Which of the following cells was used in the Apollo space programme?","opts":["Mercury cell","Daniell cell","H₂ –O₂ fuel cell","Dry cell"],"ans":2},{"q":"ΔG° and E°_cell for a spontaneous reaction will be:","opts":["positive, negative","negative, negative","negative, positive","positive, positive"],"ans":2},{"q":"Kohlrausch gave the following relation for strong electrolytes: Λₘ = Λ°ₘ – A√C. Which of the following equalities holds true?","opts":["Λₘ = Λ°ₘ as C → 1","Λₘ = Λ°ₘ as C → 0","Λₘ = Λ°ₘ as C → ∞","Λₘ = Λ°ₘ as C → A"],"ans":1},{"q":"Which of the following cells gives a constant voltage throughout its life and is suitable for hearing aids and watches?","opts":["Dry cell","Mercury cell","Daniell cell","Lead storage cell"],"ans":1},{"q":"Solutions of two electrolytes X and Y are diluted. Molar conductivity of X increases 25 times whereas that of Y increases 1.5 times. Which one is the stronger electrolyte?","opts":["X","Y","Both X and Y","None of the above"],"ans":1},{"q":"Consider the following standard electrode potential values:\nFe³⁺ + e⁻ → Fe²⁺ ; E° = +0.77 V\nMnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O ; E° = +1.51 V\nWhat is the cell potential for the redox reaction?","opts":["+2.28 V","–0.74 V","–2.28 V","+0.74 V"],"ans":3},{"q":"Four half reactions I to IV are shown below:\nI. 2Cl⁻ → Cl₂ + 2e⁻\nII. 4OH⁻ → O₂ + 2H₂O + 4e⁻\nIII. Na⁺ + e⁻ → Na\nIV. 2H⁺ + 2e⁻ → H₂\nWhich two of these reactions are most likely to occur when concentrated brine is electrolysed?","opts":["I and III","I and IV","II and III","II and IV"],"ans":1},{"q":"Consider the standard electrode potentials: Fe³⁺ (aq) + e⁻ → Fe²⁺ (aq), E° = +0.77 V; Sn²⁺ (aq) +2e⁻ → Sn(s), E° = –0.14 V. What is the cell reaction and potential for the spontaneous reaction that occurs?","opts":["2Fe²⁺ + Sn²⁺ → 2Fe³⁺ + Sn; E° = –0.91 V","2Fe³⁺ + Sn → 2Fe²⁺ + Sn²⁺; E° = +0.91 V","2Fe²⁺ + Sn²⁺ → 2Fe³⁺ + Sn; E° = +0.91 V","2Fe³⁺ + Sn → 2Fe²⁺ + Sn²⁺; E° = +1.68 V"],"ans":1},{"q":"A voltaic cell is made by connecting two half cells: Fe³⁺ (aq) + e⁻ → Fe²⁺ (aq), E° = +0.77 V; Sn²⁺ (aq) +2e⁻ → Sn(s), E° = –0.14 V. Which statement is correct about this voltaic cell?","opts":["Fe²⁺ is oxidised and the voltage of the cell is –0.91 V","Sn is oxidised and the voltage of the cell is 0.91 V","Fe²⁺ is oxidised and the voltage of the cell is 0.91 V","Sn is oxidised and the voltage of the cell is 0.63 V"],"ans":1},{"q":"Which of the following is a secondary cell?","opts":["Dry cell","Lead storage cell","Mercury cell","Daniell cell"],"ans":1},{"q":"Which of the following cells is used in hearing aids?","opts":["Dry cell","Mercury cell","Nickel-cadmium cell","Fuel cell"],"ans":1},{"q":"During the electrolysis of aqueous NaCl, the cathodic reaction is:","opts":["Oxidation of Cl⁻ ion","Reduction of Na⁺ ion","Oxidation of H₂ O","Reduction of H₂ O"],"ans":3},{"q":"During electrolysis of aqueous solution of NaCl:","opts":["H₂ (g) is liberated at cathode","Na is formed at cathode","O₂ (g) is liberated at anode","Cl₂ (g) is liberated at cathode"],"ans":0},{"q":"The molar ionic conductivities of Mg²⁺ and SO₄²⁻ are 106.0 and 160.0 S cm² mol⁻¹ respectively. The value of limiting molar conductivity of MgSO₄ will be:","opts":["266 S cm² mol⁻¹","622 S cm² mol⁻¹","288 S cm² mol⁻¹","822 S cm² mol⁻¹"],"ans":0},{"q":"The molar ionic conductivities of Al³⁺ and SO₄²⁻ are 189 and 160 S cm² mol⁻¹ respectively. The value of limiting molar conductivity of Al₂ (SO₄)₃ will be:","opts":["198 S cm² mol⁻¹","858 S cm² mol⁻¹","588 S cm² mol⁻¹","891 S cm² mol⁻¹"],"ans":1},{"q":"The molar ionic conductivities of Ca²⁺ and Cl⁻ are 119.0 and 76.3 S cm² mol⁻¹ respectively. The value of limiting molar conductivity of CaCl₂ will be:","opts":["195.3 S cm² mol⁻¹","43.3 S cm² mol⁻¹","314.3 S cm² mol⁻¹","271.6 S cm² mol⁻¹"],"ans":3},{"q":"The standard electrode potential for Ni²⁺/Ni couple is –0.25 V and for Ag⁺/Ag couple is +0.80 V. These two couples are connected to make an electrochemical cell. The redox reaction is spontaneous. The cell potential will be:","opts":["+1.05 V","–1.05 V","+0.55 V","–0.55 V"],"ans":0}]},{"num":3,"unit":"Unit 3: Chemical Kinetics","short":"Chemical Kinetics","mcqs":[{"q":"Which of the following is affected by a catalyst?","opts":["ΔH","ΔG","Eₐ","ΔS"],"ans":2},{"q":"Unit of rate constant for the zero order reaction is:","opts":["s⁻¹","mol⁻¹ L s⁻¹","mol⁻² L² s⁻¹","mol L⁻¹ s⁻¹"],"ans":3},{"q":"For a reaction 3A → 2B, the rate of reaction is equal to:","opts":["–(3/2) d[A]/dt","–(2/3) d[A]/dt","–(1/3) d[A]/dt","+2 d[A]/dt"],"ans":2},{"q":"Which of the following is the slope of the plot of ln[R] vs. time for a first order reaction?","opts":["+k","+k/2.303","–k","–k/2.303"],"ans":2},{"q":"For the reaction 2A → 3B, the rate of formation of B, d[B]/dt, is equal to:","opts":["–(3/2) d[A]/dt","–(2/3) d[A]/dt","–(1/2) d[A]/dt","+3 d[A]/dt"],"ans":0},{"q":"The unit of the rate of reaction is the same as that of the rate constant for a:","opts":["first order reaction","second order reaction","zero order reaction","it cannot be same"],"ans":2},{"q":"A first order reaction takes 30 minutes for 50% completion. The value of rate constant k would be:","opts":["2.5 × 10⁻³ min⁻¹","2.75 × 10⁻² min⁻¹","1.25 × 10⁻² min⁻¹","2.31 × 10⁻² min⁻¹"],"ans":3},{"q":"A reaction is first order in A and second order in B. How is the rate affected when the concentrations of both A and B are doubled?","opts":["eight times","three times","four times","two times"],"ans":0},{"q":"The rate law for a particular reaction is given as rate = k[A][B]². How is the rate of reaction affected if we double the concentration of B?","opts":["two times","four times","three times","becomes half"],"ans":1},{"q":"If the initial concentration is reduced to one-fourth in a zero order reaction, then the time taken for half the reaction to complete:","opts":["remains the same","reduces to one-fourth","increases four times","doubles"],"ans":1},{"q":"A reaction follows second order kinetics. How is the rate of reaction affected if the concentration of the reactant is reduced to half?","opts":["four times","eight times","one-fourth of the original value","three times"],"ans":2},{"q":"The number of molecules that react with each other in an elementary reaction is a measure of the:","opts":["activation energy of the reaction","order of the reaction","stoichiometry of the reaction","molecularity of the reaction"],"ans":3},{"q":"Decomposition of hydrogen peroxide in alkaline medium, catalysed by iodide ions (2H₂O₂ → 2H₂O + O₂), takes place in two steps:\nStep I: H₂O₂ + I⁻ → H₂O + IO⁻ (slow)\nStep II: H₂O₂ + IO⁻ → H₂O + I⁻ + O₂ (fast)\nMolecularity of Step I and Step II is:","opts":["Step I –2, Step II –2","Step I –1, Step II –2","Step I –2, Step II –1","Step I –3, Step II –1"],"ans":0},{"q":"For a zero order reaction A → products, t½ is:","opts":["[A]₀ /k","2.303 log 2/k","1/(k[A]₀)","[A]₀ /2k"],"ans":3},{"q":"The fraction of molecules having energy equal to or greater than activation energy is:","opts":["A","e^(–Eₐ/RT)","k","A·e^(–Eₐ/RT)"],"ans":1},{"q":"The half-life of a first order reaction with rate constant (k) of 3 min⁻¹ is:","opts":["0.693 min","2.31 min","6.93 min","0.231 min"],"ans":3},{"q":"The correct mathematical expression of the Arrhenius equation is:","opts":["k = –A·e^(Eₐ/RT)","k = e^(Eₐ/RT)","k = A·e^(Eₐ/RT)","k = A·e^(–Eₐ/RT)"],"ans":3},{"q":"For the reaction X +2Y → P, the differential form of the rate law is:","opts":["2 d[P]/dt = –d[Y]/dt","–d[P]/dt = –d[X]/dt","+d[X]/dt = –d[P]/dt","–2 d[Y]/dt = +d[P]/dt"],"ans":0},{"q":"When the initial concentration of a reactant is doubled in a reaction, the half-life period remains the same. The order of reaction is:","opts":["First","Second","Zero","Third"],"ans":0},{"q":"If the half-life period of a first order reaction is 2772 s, then the rate constant of this reaction is:","opts":["2.5 × 10⁻⁴ s⁻¹","2.5 × 10⁻³ s⁻¹","25 × 10⁻⁴ s⁻¹","25 × 10⁻³ s⁻¹"],"ans":0}]},{"num":4,"unit":"Unit 4: The d- and f-Block Elements","short":"The d- and f-Block Elements","mcqs":[{"q":"Which of the following metals has the lowest melting point?","opts":["Fe","Mn","Zn","Cu"],"ans":2},{"q":"Which of the following Cu²⁺ halides is not known?","opts":["CuBr₂","CuI₂","CuCl₂","CuF₂"],"ans":1},{"q":"Which of the following transition metals shows +1 and +2 oxidation states?","opts":["Mn","Zn","Sc","Cu"],"ans":3},{"q":"Which of the following transition metals does not show variable oxidation state?","opts":["Ti","Cr","Cu","Sc"],"ans":3},{"q":"The interstitial compounds of transition metals are ______ than the metal itself.","opts":["softer","more ductile","harder","more metallic"],"ans":2},{"q":"Lanthanoid contraction is due to increase in:","opts":["atomic number","shielding by 4f electrons","effective nuclear charge","atomic radius"],"ans":1},{"q":"Which property of transition metals enables them to behave as catalysts?","opts":["High melting point","High ionisation enthalpy","Alloy formation","Variable oxidation states"],"ans":3},{"q":"Among the following outermost electronic configurations of transition metals, which one shows the highest oxidation state?","opts":["3d⁶ 4s²","3d⁵ 4s¹","3d⁵ 4s²","3d³ 4s²"],"ans":2},{"q":"Which of the following characteristics of transition metals is associated with their catalytic activity?","opts":["Paramagnetic nature","Colour of hydrated ions","High enthalpy of atomisation","Variable oxidation states"],"ans":3},{"q":"In the two tetrahedral structures of the dichromate ion:","opts":["4 Cr–O bonds are equivalent in length","6 Cr–O bonds are equivalent in length","all Cr–O bonds are equivalent in length","all Cr–O bonds are non-equivalent"],"ans":1},{"q":"The spin-only magnetic moment of a divalent ion of a metal M (atomic number = 25) in aqueous solution is:","opts":["4.90 BM","5.92 BM","3.87 BM","2.84 BM"],"ans":1},{"q":"Which ion amongst the following is colourless in aqueous solution? [Atomic numbers: Ti = 22, Cr = 24, V = 23, Mn = 25]","opts":["Ti⁴⁺","Cr³⁺","V³⁺","Mn²⁺"],"ans":0},{"q":"When MnO₂ is fused with KOH in air, it gives:","opts":["KMnO₄","K₂ MnO₄","Mn₂ O₇","Mn₂ O₃"],"ans":1},{"q":"Which of the following does not show variable oxidation states?","opts":["Fe","Cu","Mn","Sc"],"ans":3},{"q":"Which of the following has the lowest enthalpy of atomisation (ΔₐH)?","opts":["Sc","Cr","Cu","Zn"],"ans":3},{"q":"The product of oxidation of SO₃²⁻ with MnO₄⁻ in acidic medium is:","opts":["SO₂","SO₄²⁻","S²⁻","S₂ O₃²⁻"],"ans":1},{"q":"Out of the following transition elements, the maximum number of oxidation states is shown by","opts":["Sc","Cr","Mn","Fe"],"ans":2},{"q":"Which of the following elements shows the maximum number of oxidation states?","opts":["Scandium","Manganese","Chromium","Titanium"],"ans":1},{"q":"The equilibrium Cr₂O₇²⁻ + H₂O ⇌ 2CrO₄²⁻ + 2H⁺ (where dichromate and chromate interconvert depending on pH) exists in:","opts":["basic medium","acidic medium","neutral/aqueous medium","does not exist"],"ans":2},{"q":"Out of Fe²⁺, Co²⁺, Cr³⁺, Ni²⁺, the one which shows highest magnetic moment is: [Atomic numbers: Cr = 24, Fe = 26, Co = 27, Ni = 28]","opts":["Fe²⁺","Co²⁺","Cr³⁺","Ni²⁺"],"ans":0}]},{"num":5,"unit":"Unit 5: Coordination Compounds","short":"Coordination Compounds","mcqs":[{"q":"Which type of isomerism is shown by [Co(en)₃]³⁺?","opts":["Coordination","Optical","Linkage","Ionisation"],"ans":1},{"q":"The magnetic moment of [NiCl₄]²⁻ is: [Atomic number: Ni = 28]","opts":["1.82 BM","2.82 BM","4.42 BM","5.46 BM"],"ans":1},{"q":"Which type of isomerism is exhibited by [Pt(NH₃)₂ Cl₂]?","opts":["Optical","Geometrical","Ionisation","Coordination"],"ans":1},{"q":"How many hydrate isomers are possible for the complex with the formula CrCl₃.6H₂ O?","opts":["Six","Four","Three","Two"],"ans":2},{"q":"Which of the following is the most stable complex species?","opts":["[Fe(CN)₆]³⁻","[Fe(CO)₅]","[Fe(C₂ O₄)₃]³⁻","[Fe(H₂ O)₆]³⁺"],"ans":2},{"q":"What type of isomerism is shown by the following pair of complex compounds?\n[Co(NH₃)₆][Cr(CN)₆] and [Cr(NH₃)₆][Co(CN)₆]","opts":["Linkage isomerism","Hydrate isomerism","Coordination isomerism","Ionisation isomerism"],"ans":2},{"q":"Which of the following complexes is paramagnetic? [Atomic numbers: Ni = 28, Co = 27]","opts":["[Ni(CO)₄]","[Ni(CN)₄]²⁻","[NiCl₄]²⁻","[Co(NH₃)₆]³⁺"],"ans":2},{"q":"Which of the following ligand forms chelate complex?","opts":["C₂O₄²⁻","Cl⁻","NO₂⁻","NH₃"],"ans":0},{"q":"Which one of the following hybrid states is associated with a low spin complex?","opts":["sp³d","sp³","sp³d²","d²sp³"],"ans":3},{"q":"The most stable complex among the following is:","opts":["[Pt(NH₃)₂ Cl₂]","[Ag(NH₃)₂]Cl","[Pt(en)₂ Cl₂]²⁺","K₄ [Fe(CN)₆]"],"ans":2},{"q":"The most stable complex among the following is:","opts":["Na₂ [Fe(CN)₅ (NO)]","K₃ [Fe(CN)₆]","[Cr(NH₃)₆]³⁺","Na₂ [Ni(EDTA)]"],"ans":3},{"q":"Which of the following ligands can show linkage isomerism in a coordination compound?","opts":["NH₃","SO₄²⁻","NO₂⁻","C₂ O₄²⁻"],"ans":2},{"q":"Ligand EDTA⁴⁻ is an example of a:","opts":["Monodentate ligand","Didentate ligand","Tridentate ligand","Polydentate ligand"],"ans":3},{"q":"The geometry of diamagnetic nickel complex [Ni(CN)₄]²⁻ is:","opts":["Tetrahedral","Octahedral","Square planar","Distorted octahedral"],"ans":2},{"q":"On adding AgNO₃ solution to 1 mole of CoCl₃.4NH₃, one mole of AgCl is precipitated. The secondary valency of Co is:","opts":["6","4","3","1"],"ans":0},{"q":"Which one of the following complexes is non-ionisable?","opts":["[Co(NH₃)₃Cl₃]","[Co(NH₃)₄Cl₂]Cl","[Co(NH₃)₅Cl]Cl₂","[Co(NH₃)₆]Cl₃"],"ans":0},{"q":"Considering the strength of the ligand, the highest excitation energy will be observed in:","opts":["[Co(H₂ O)₆]³⁺","[Co(NH₃)₆]³⁺","[Co(CN)₆]³⁻","[CoCl₆]³⁻"],"ans":2},{"q":"On adding AgNO₃ solution to 1 mole of complex NiCl₂.4NH₃, two moles of AgCl are formed. The secondary valency of Ni in the complex will be:","opts":["4","2","3","6"],"ans":0},{"q":"The type of isomerism shown by the complex [CoCl₂(en)₂]⁺ is:","opts":["Linkage isomerism","Geometrical isomerism","Coordination isomerism","Ionization isomerism"],"ans":1},{"q":"The IUPAC name of the complex [Co(NH₃)₅ (NO₂)]Cl₂ is:","opts":["Pentaamminenitrito-O-cobalt(III) chloride","Pentaamminenitrito-N-cobalt(III) chloride","Pentaamminenitro-cobalt(III) chloride","Pentaaminenitrito-cobalt(II) chloride"],"ans":1}]},{"num":6,"unit":"Unit 6: Haloalkanes and Haloarenes","short":"Haloalkanes and Haloarenes","mcqs":[{"q":"Inversion of configuration occurs in:","opts":["SN₂ reaction","SN₁ reaction","Neither SN₂ nor SN₁ reaction","SN₁ as well as SN₂ reaction"],"ans":0},{"q":"The synthesis of alkyl fluoride is best obtained from:","opts":["Free radicals","Swarts reaction","Sandmeyer reaction","Finkelstein reaction"],"ans":1},{"q":"Auto-oxidation of chloroform in air and sunlight produces a poisonous gas known as:","opts":["Tear gas","Mustard gas","Phosgene gas","Chlorine gas"],"ans":2},{"q":"Retention of configuration (along with inversion, giving racemisation) is observed in:","opts":["SN₁ reaction","SN₂ reaction","Neither SN₁ nor SN₂ reaction","SN₂ reaction as well as SN₁ reaction"],"ans":0},{"q":"Which of the following has the highest melting point?","opts":["o-Dichlorobenzene","m-Dichlorobenzene","p-Dichlorobenzene","All have the same melting point"],"ans":2},{"q":"Reaction of 1-phenyl-2-chloropropane with alcoholic KOH gives mainly:","opts":["1-Phenylpropene","3-Phenylpropene","1-Phenylpropan-3-ol","1-Phenylpropan-2-ol"],"ans":0},{"q":"1,2-Dichloroethane is heated with KOH (1 mole) in ethanol. The major product formed is:","opts":["Acetylene","Vinyl chloride","2-Chloroethanol","Ethylene glycol"],"ans":1},{"q":"Which of the following is not true about enantiomers?","opts":["They have the same density.","They have the same melting or boiling point.","They have the same specific rotation.","They have the same chemical reactivity."],"ans":2},{"q":"Which of the following contains an sp hybridised carbon bonded to X?","opts":["CH₂ =CH–CH₂ –X","HC ≡ C–X","CH₂ =CH–X","CH₃ –CH₂ –X"],"ans":1},{"q":"Which of the following alkyl halides will undergo SN₁ reaction most readily?","opts":["(CH₃)₃ C–I","(CH₃)₃ C–Cl","(CH₃)₃ C–Br","(CH₃)₃ C–F"],"ans":0},{"q":"The correct IUPAC name of (CH₃)₃ C – CH₂ Br is:","opts":["2,2-Dimethyl-2-bromopropane","1-Bromo-2,2,2-trimethylethane","2-Bromo-1,1,1-trimethylethane","1-Bromo-2,2-dimethylpropane"],"ans":3},{"q":"Identify the Freon from the following compounds:","opts":["CCl₂ F₂","CCl₂ Br₂","CH₂ Cl – CHCl₂","CHCl₂ – CHCl₂"],"ans":0},{"q":"Which one of the following halides contains a C(sp²)–X bond?","opts":["Alkyl halide","Allyl halide","Benzyl halide","Vinyl halide"],"ans":3},{"q":"The treatment of ethyl bromide with alcoholic silver nitrite gives:","opts":["ethyl nitrite","nitroethane","nitromethane","ethene"],"ans":1},{"q":"Which of the following molecules is chiral in nature?","opts":["1-chloropropane","2-chloropropane","1-chlorobutane","2-chlorobutane"],"ans":3},{"q":"The synthesis of alkyl fluoride is best carried out by:","opts":["Finkelstein reaction","Swarts reaction","Sandmeyer reaction","Wurtz reaction"],"ans":1},{"q":"Which of the following haloalkanes is most reactive towards SN₂ reaction?","opts":["CH₃ – CH₂ – I","CH₃ – CH₂ – Br","CH₃ – CH₂ – Cl","CH₃ – CH₂ – F"],"ans":0},{"q":"Which of the following compounds would be hydrolysed by aqueous KOH most easily?","opts":["CH₂ = CH – Br","CH₃ – CH₂ – Br","CH₃–CH(Br)–CH₃","CH₂ = CH – CH₂ – Br"],"ans":3},{"q":"Which reagents are required for one step conversion of chlorobenzene to toluene?","opts":["NaNO₂ + HCl","CH₃Cl / Anhydrous AlCl₃","CH₃Cl / Fe, Dark","CH₃ Cl, Na, Dry ether"],"ans":3},{"q":"Which of the following haloalkanes react with aqueous KOH most rapidly by SN₁ reaction?","opts":["2-Chlorobutane","1-Bromobutane","2-Bromo-2-methylpropane","2,2-Dimethyl-1-chloropropane"],"ans":2}]},{"num":7,"unit":"Unit 7: Alcohols, Phenols and Ethers","short":"Alcohols, Phenols and Ethers","mcqs":[{"q":"Which of the following compounds will give a ketone on oxidation with chromic anhydride (CrO₃)?","opts":["(CH₃)₂CH–CH₂OH","CH₃CH₂CH₂OH","(CH₃)₃C–OH","CH₃CH₂CH(OH)CH₃"],"ans":3},{"q":"The reaction of an alkyl halide with sodium alkoxide forming ether is known as:","opts":["Wurtz reaction","Reimer–Tiemann reaction","Williamson synthesis","Kolbe's reaction"],"ans":2},{"q":"The correct order of the ease of dehydration of the following alcohols by the action of conc. H₂SO₄ is:","opts":["(CH₃)₃C–OH > (CH₃)₂CH–OH > CH₃CH₂–OH","CH₃CH₂–OH > (CH₃)₂CH–OH > (CH₃)₃C–OH","(CH₃)₂CH–OH > (CH₃)₃C–OH > CH₃CH₂–OH","(CH₃)₃C–OH > CH₃CH₂–OH > (CH₃)₂CH–OH"],"ans":0},{"q":"Identify the correct increasing order of boiling points of the given compounds:","opts":["Propan-1-ol < butan-1-ol < butan-2-ol < pentan-1-ol","Pentan-1-ol < butan-1-ol < butan-2-ol < propan-1-ol","Propan-1-ol < butan-2-ol < butan-1-ol < pentan-1-ol","Butan-1-ol < butan-2-ol < propan-1-ol < pentan-1-ol"],"ans":2},{"q":"Aspirin is obtained by the acetylation of:","opts":["Phenol","Salicylaldehyde","2-Hydroxybenzoic acid","Benzoic acid"],"ans":2},{"q":"At low temperature, phenol reacts with dilute HNO₃ to yield:","opts":["2,4,6-Trinitrophenol","o-Nitrophenol only","p-Nitrophenol only","o-Nitrophenol and p-nitrophenol"],"ans":3},{"q":"At low temperature, phenol on reaction with Br₂ in CS₂ gives:","opts":["2,4,6-Tribromophenol","A mixture of ortho- and para-bromophenol","ortho-Bromophenol only","para-Bromophenol only"],"ans":1},{"q":"Which of the following Grignard reagents will be used to prepare cyclohexylmethanol when treated with methanal?","opts":["CH₃MgBr","Cyclohexylmethylmagnesium bromide","Cyclohexylmagnesium bromide","2-Cyclohexylethylmagnesium bromide"],"ans":2},{"q":"Dehydration of tertiary alcohols with Cu at 573 K gives:","opts":["Ketones","Alkenes","Aldehydes","Carboxylic acids"],"ans":1},{"q":"The correct decreasing order of acidic strength of phenol, water and ethanol is:","opts":["C₆H₅OH > H₂O > ROH","C₆H₅OH > ROH > H₂O","ROH > C₆H₅OH > H₂O","H₂O > C₆H₅OH > ROH"],"ans":0},{"q":"Which of the following reactions is suitable for preparing tert-butyl ethyl ether?","opts":["(A) CH₃CH₂Br + Na⁺O⁻C(CH₃)₃ → CH₃CH₂–O–C(CH₃)₃","(B) (CH₃)₃C–Cl + Na⁺O⁻CH₂CH₃ → CH₃CH₂–O–C(CH₃)₃","Both (A) and (B)","Neither (A) nor (B)"],"ans":0},{"q":"Anisole on heating with concentrated HI yields:","opts":["Iodobenzene and methanol","Phenol and iodomethane","Phenol and methanol","Iodobenzene and iodomethane"],"ans":1},{"q":"Reaction of (CH₃)₃C–O–CH₃ with HI gives:","opts":["(CH₃)₃C–OH + CH₃I","(CH₃)₃C–I + CH₃OH","(CH₃)₃C–I + CH₃I","(CH₃)₃C–OH + CH₃OH"],"ans":1},{"q":"Which of the following alcohols reacts immediately with Lucas reagent (conc. HCl + anhyd. ZnCl₂) at room temperature?","opts":["Butan-1-ol","Butan-2-ol","2-Methylpropan-2-ol","Propan-1-ol"],"ans":2},{"q":"Which of the following is the strongest acid?","opts":["Phenol","p-Cresol","p-Nitrophenol","Ethanol"],"ans":2},{"q":"Phenol on distillation with zinc dust gives:","opts":["Benzene","Benzoquinone","Cyclohexanol","Benzaldehyde"],"ans":0},{"q":"Oxidation of phenol with Na₂Cr₂O₇ in presence of H₂SO₄ yields:","opts":["Benzoic acid","Benzoquinone","Salicylic acid","Benzaldehyde"],"ans":1},{"q":"The major product formed when ethanol is heated with conc. H₂SO₄ at 413 K is:","opts":["Ethene","Ethoxyethane","Ethanal","Ethyl hydrogen sulphate"],"ans":1},{"q":"Which of the following compounds gives a positive iodoform test?","opts":["Methanol","Propan-1-ol","Propan-2-ol","2-Methylpropan-2-ol"],"ans":2},{"q":"The IUPAC name of CH₃–O–CH(CH₃)₂ is:","opts":["1-Methoxypropane","2-Methoxypropane","Methyl isopropyl ether","Isopropoxymethane"],"ans":1}]},{"num":8,"unit":"Unit 8: Aldehydes, Ketones and Carboxylic Acids","short":"Aldehydes, Ketones and Carboxylic Acids","mcqs":[{"q":"Which one of the following has the lowest pKₐ value?","opts":["CH₃ –COOH","O₂ N–CH₂ –COOH","Cl–CH₂ –COOH","HCOOH"],"ans":1},{"q":"Aldehydes and ketones react with hydroxylamine to form:","opts":["hydrazones","cyanohydrins","semicarbazones","oximes"],"ans":3},{"q":"Which of the following is most reactive in nucleophilic addition reactions?","opts":["HCHO","CH₃ CHO","CH₃ COCH₃","CH₃ COC₂ H₅"],"ans":0},{"q":"Which of the following reagents would one choose to transform CH₃ COCl into acetone?","opts":["(CH₃)₂ Cd","CH₃ MgBr","CH₃ Cl","(CH₃ O)₂ Mg"],"ans":0},{"q":"Pentan-2-one and pentan-3-one can be distinguished by:","opts":["Fehling's test","Sodium bicarbonate test","Tollens' test","Iodoform test"],"ans":3},{"q":"Which of the following, on reaction with CH₃ MgI and subsequent hydrolysis, will form a primary alcohol?","opts":["HCHO","CH₃ CHO","CH₃ COCH₃","Benzaldehyde"],"ans":0},{"q":"Which of the following compounds will undergo self-condensation in the presence of dilute NaOH solution?","opts":["CH₃ CH₂ CHO","(CH₃)₃ C–CHO","HCHO","C₆ H₅ CHO"],"ans":0},{"q":"The reagent that can be used to distinguish acetophenone and benzophenone is:","opts":["2,4-dinitrophenylhydrazine","aqueous NaHSO₃","Fehling solution","I₂ and NaOH"],"ans":3},{"q":"Clemmensen reduction of aldehydic and ketonic carbonyl groups into a methylene group is effected by the reagent:","opts":["H₂, Pd","LiAlH₄","Zn–Hg, conc. HCl","NH₂ –NH₂, KOH"],"ans":2},{"q":"C₆H₅CHO + CH₃COCH₃ —(dil. NaOH)→ C₆H₅CH=CH–COCH₃. This reaction is known as:","opts":["Aldol condensation","Cross-aldol condensation","Cannizzaro's reaction","Friedel–Crafts reaction"],"ans":1},{"q":"The reactivities of the carbonyl compounds HCHO (I), CH₃ CHO (II) and CH₃ COCH₃ (III) towards nucleophilic addition reaction decrease in the order:","opts":["III > II > I","I > II > III","II > III > I","I > III > II"],"ans":1},{"q":"A compound (A) with molecular formula C₅ H₁₀ O forms a phenylhydrazone and gives negative Tollens' and iodoform tests. The compound on reduction gives n-pentane. The compound (A) is:","opts":["Pentan-3-one","Pentanal","Pentanol","Pentan-2-one"],"ans":0},{"q":"Iodoform test is given by:","opts":["Propan-1-ol","Ethyl chloride","Pentanal","Pentan-2-one"],"ans":3},{"q":"Which of the following has the highest boiling point?","opts":["CH₃ CHO","CH₃ COCl","CH₃ COCH₃","CH₃ COOH"],"ans":3},{"q":"Acetic acid reacts with PCl₅ to give:","opts":["ClCH₂ COCl","ClCH₂ COOH","CH₃ COCl","CCl₃ COOH"],"ans":2},{"q":"The IUPAC name of CH₃ COCH₂ CHO is:","opts":["1-Oxobutanal-3-one","1-Oxobutanal","3-Oxobutanal","3-Oxobutanone"],"ans":2},{"q":"Which of the following does not undergo Aldol condensation?","opts":["CH₃ CHO","CH₃ COCH₃","CH₃ CH₂ CHO","C₆ H₅ CHO"],"ans":3},{"q":"Which of the following is the strongest acid?","opts":["p-ClC₆H₄COOH","p-OHC₆H₄COOH","C₆H₅COOH","p-NO₂C₆H₄COOH"],"ans":3},{"q":"Decarboxylation of sodium benzoate on heating with soda lime gives:","opts":["benzene","benzoic acid","benzaldehyde","toluene"],"ans":0},{"q":"The product formed as a result of reaction of CH₃ MgBr and CO₂ followed by hydrolysis is:","opts":["CH₃ CHO","CH₃ COCH₃","HCOOH","CH₃ COOH"],"ans":3}]},{"num":9,"unit":"Unit 9: Amines","short":"Amines","mcqs":[{"q":"Benzene diazonium chloride on hydrolysis gives:","opts":["Phenol","Chlorobenzene","Benzene","Aniline"],"ans":0},{"q":"The action of nitrous acid on ethylamine gives mainly:","opts":["Ethyl nitrite","Ethyl alcohol","Nitroethane","Ethane"],"ans":1},{"q":"In the reaction C₂ H₅ NH₂ + CHCl₃ +3KOH → A +3B +3C, the product A is:","opts":["C₂ H₅ NC","C₂ H₅ CN","C₂ H₅ Cl","C₂ H₅ NHCH₃"],"ans":0},{"q":"The reduction of ethanenitrile with sodium and alcohol gives:","opts":["1-Aminopropane","1-Aminoethane","Ethanoic acid","Ethanamide"],"ans":1},{"q":"Amides can be converted into amines by the reaction named:","opts":["Hoffmann degradation","Ammonolysis","Carbylamine","Diazotisation"],"ans":0},{"q":"Which of the following would not be a good choice for reducing nitrobenzene to aniline?","opts":["LiAlH₄","H₂ /Ni","Fe and HCl","Sn and HCl"],"ans":0},{"q":"The reaction of ammonia with a large excess of methyl chloride will yield mainly:","opts":["Methylamine","Dimethylamine","Tetramethylammonium chloride","Trimethylamine"],"ans":2},{"q":"When benzene diazonium chloride reacts with phenol, it forms a dye. This reaction is called:","opts":["Diazotisation reaction","Condensation reaction","Coupling reaction","Acetylation reaction"],"ans":2},{"q":"The correct order of decreasing basic strength of CH₃ − NH₂, (CH₃)₂ NH and (CH₃)₃ N in aqueous solution is:","opts":["(CH₃)₃ N > (CH₃)₂ NH > CH₃ − NH₂","CH₃ − NH₂ > (CH₃)₂ NH > (CH₃)₃ N","(CH₃)₂ NH > CH₃ − NH₂ > (CH₃)₃ N","(CH₃)₂ NH > (CH₃)₃ N > CH₃ − NH₂"],"ans":2},{"q":"Which of the following reagents is preferred for the industrial reduction of nitro compounds to amines?","opts":["LiAlH₄","Fe scrap and HCl","Sn and HCl","H₂ / Pd"],"ans":1},{"q":"Diazonium salts of aromatic amines are more stable than those of aliphatic amines primarily due to:","opts":["Hydrogen bonding","Resonance stabilisation","Inductive effect","Steric hindrance"],"ans":1},{"q":"Out of the following, the strongest base in aqueous solution is:","opts":["Methylamine","Dimethylamine","Trimethylamine","Aniline"],"ans":1},{"q":"Which of the following would be a better choice for reducing nitrobenzene to aniline?","opts":["H₂ /Ni","LiAlH₄","Fe and HCl","Sn and HCl"],"ans":2},{"q":"The chemical test which can be used to distinguish between ethanamine and aniline is:","opts":["Haloform test","Tollens' test","Azo dye test","Hinsberg test"],"ans":2},{"q":"Butanenitrile may be prepared by heating:","opts":["propyl chloride with KCN","butyl chloride with KCN","propyl alcohol with KCN","butyl alcohol with KCN"],"ans":0},{"q":"Which of the following compounds on treatment with benzene sulphonyl chloride forms an alkali-soluble precipitate?","opts":["CH₃ CONH₂","(CH₃)₃ N","(CH₃)₂ NH","CH₃ CH₂ NH₂"],"ans":3},{"q":"The correct name of the reaction Ar–N₂⁺X⁻ —(Cu powder, HBr)→ Ar–Br + N₂ is:","opts":["Hoffmann bromamide degradation","Gabriel phthalimide synthesis","Carbylamine reaction","Gattermann reaction"],"ans":3},{"q":"If amines are arranged in increasing order of their basic strength in gaseous phase, then the correct order will be:","opts":["NH₃ < CH₃ NH₂ < (CH₃)₃ N < (CH₃)₂ NH","NH₃ < (CH₃)₂ NH < (CH₃)₃ N < CH₃ NH₂","(CH₃)₃ N < (CH₃)₂ NH < CH₃ NH₂ < NH₃","NH₃ < CH₃ NH₂ < (CH₃)₂ NH < (CH₃)₃ N"],"ans":3},{"q":"Which of the following amines cannot be prepared by Gabriel phthalimide synthesis?","opts":["Ethanamine","Propan-1-amine","Aniline","Benzylamine"],"ans":2},{"q":"Which of the following compounds does NOT undergo Friedel–Crafts reaction?","opts":["Toluene","Benzene","Aniline","Chlorobenzene"],"ans":2}]},{"num":10,"unit":"Unit 10: Biomolecules","short":"Biomolecules","mcqs":[{"q":"An α-helix is a structural feature of:","opts":["Sucrose","Starch","Polypeptides","Nucleotides"],"ans":2},{"q":"Which of the following is a non-reducing sugar?","opts":["Sucrose","Maltose","Glucose","Lactose"],"ans":0},{"q":"In the ring structure of fructose, the anomeric carbon is","opts":["C-1","C-2","C-3","C-5"],"ans":1},{"q":"A vitamin which plays a vital role in the clotting of blood is:","opts":["Vitamin A","Vitamin K","Vitamin D","Vitamin B"],"ans":1},{"q":"The deficiency of which of the following vitamins causes scurvy?","opts":["Vitamin A","Vitamin B₆","Vitamin C","Vitamin B₁₂"],"ans":2},{"q":"On hydrolysis, which of the following disaccharides gives only α-D-glucose?","opts":["Lactose","Sucrose","Maltose","Cellulose"],"ans":2},{"q":"Which one among the following bases is present in RNA but usually not in DNA?","opts":["Uracil","Thymine","Adenine","Guanine"],"ans":0},{"q":"The helical structure of proteins is stabilised by:","opts":["Ionic bond","Covalent bond","Hydrogen bond","van der Waals forces"],"ans":2},{"q":"Deficiency of which of the following vitamins causes pernicious anaemia?","opts":["Vitamin B₁","Vitamin B₂","Vitamin B₆","Vitamin B₁₂"],"ans":3},{"q":"β-Pleated sheet structure in proteins refers to:","opts":["Primary structure","Secondary structure","Tertiary structure","Quaternary structure"],"ans":1},{"q":"The glycosidic linkage involved in linking the glucose units in the amylose part of starch is:","opts":["C1–C4 α-linkage","C1–C4 β-linkage","C1–C6 α-linkage","C1–C6 β-linkage"],"ans":0},{"q":"Which of the following statements is not true about glucose?","opts":["It is an aldohexose.","On heating with HI it forms n-hexane.","It exists in furanose form.","It does not give Schiff's test."],"ans":2},{"q":"Pentaacetate of glucose does not react with hydroxylamine because of the absence of:","opts":["free –OH group","free –CHO group","glycosidic linkage","peptide linkage"],"ans":1},{"q":"All proteins on hydrolysis give:","opts":["Enzymes","α-amino acids","Glucose","Polypeptides"],"ans":1},{"q":"Which of the following acids represents Vitamin C?","opts":["Saccharic acid","Gluconic acid","Ascorbic acid","Benzoic acid"],"ans":2},{"q":"Maltose is made up of:","opts":["glucose and fructose","glucose and galactose","glucose and glucose","glucose and ribose"],"ans":2},{"q":"The vitamin which plays an important role in coagulating blood is:","opts":["Vitamin A","Vitamin E","Vitamin D","Vitamin K"],"ans":3},{"q":"Two among the three components of DNA are β-D-2-deoxyribose and a heterocyclic base. The third component is:","opts":["Adenine","Phosphoric acid","Sulphuric acid","Uracil"],"ans":1},{"q":"Nucleotides are composed of a:","opts":["pentose sugar and phosphoric acid","nitrogenous base, pentose sugar and phosphoric acid","nitrogenous base and phosphoric acid","pentose sugar and nitrogenous base"],"ans":1},{"q":"Which functional groups of glucose interact to form the cyclic hemiacetal leading to the pyranose structure?","opts":["Aldehyde group and hydroxyl group at C-5","Aldehyde group and hydroxyl group at C-4","Ketone group and hydroxyl group at C-5","Ketone group and hydroxyl group at C-4"],"ans":0}]}];
+
+    const STORAGE_STUDENT = 'cbse_chem12_student_v1';
+    const STORAGE_HISTORY = 'cbse_chem12_history_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    let state = {
+      mode: 'exam', // 'exam' | 'practice'
+      activeTest: null, // { id, title, questions: [{unitNum, unitShort, q, opts, ans, origIdx}], durationSec }
+      answers: [], // number | null
+      marked: [], // boolean
+      currentIndex: 0,
+      secondsLeft: 0,
+      elapsedSec: 0,
+      timerId: null,
+      lastResult: null,
+      reviewFilter: 'all'
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(showToast._id);
+      showToast._id = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function loadStudent() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_STUDENT) || '{}');
+        if (s.name) $('studentName').value = s.name;
+        if (s.roll) $('studentRoll').value = s.roll;
+        if (s.cls) $('studentClass').value = s.cls;
+      } catch (e) {}
+    }
+
+    function saveStudent() {
+      const s = {
+        name: $('studentName').value.trim(),
+        roll: $('studentRoll').value.trim(),
+        cls: $('studentClass').value.trim()
+      };
+      try { localStorage.setItem(STORAGE_STUDENT, JSON.stringify(s)); } catch (e) {}
+      return s;
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveHistory(list) {
+      try { localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list.slice(0, 100))); } catch (e) {}
+      $('historyBadge').textContent = list.length;
+    }
+
+    function showView(viewId) {
+      ['viewHome', 'viewQuiz', 'viewResult', 'viewHistory'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== viewId);
+      });
+      if (viewId !== 'viewQuiz') stopTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateModeUI() {
+      const isExam = state.mode === 'exam';
+      $('modeExamBtn').className = 'px-3 py-1.5 rounded-md font-medium transition cursor-pointer ' +
+        (isExam ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      $('modePracticeBtn').className = 'px-3 py-1.5 rounded-md font-medium transition cursor-pointer ' +
+        (!isExam ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]');
+      $('modeHint').textContent = isExam
+        ? 'Exam Mode: Countdown timer chalega. Submit karne ke baad score, chapter analysis aur answers dikhenge.'
+        : 'Practice Mode: Har option select karte hi turant Right/Wrong feedback milega — revision ke liye best!';
+    }
+
+    function renderHome() {
+      const history = getHistory();
+      $('historyBadge').textContent = history.length;
+      const bestMap = {};
+      history.forEach(h => {
+        if (bestMap[h.testId] == null || h.pct > bestMap[h.testId]) bestMap[h.testId] = h.pct;
+      });
+
+      const grid = $('chaptersGrid');
+      grid.innerHTML = CHEM_DATA.map(u => {
+        const testId = 'unit_' + u.num;
+        const best = bestMap[testId];
+        const badge = best != null
+          ? `<span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">Best: ${best}%</span>`
+          : `<span class="text-xs font-mono text-[var(--muted-foreground)]">20 Marks</span>`;
+        return `
+          <button type="button" data-unit="${u.num}" class="chapter-btn text-left bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition flex flex-col justify-between gap-3 cursor-pointer">
+            <div class="space-y-1.5 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-[var(--primary)]">UNIT ${u.num}</span>
+                ${badge}
+              </div>
+              <h3 class="text-sm font-semibold leading-snug">${esc(u.short)}</h3>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] w-full pt-2 border-t border-[var(--border)]">
+              <span>20 MCQs • 20 min</span>
+              <span class="font-medium text-[var(--foreground)]">Start Test →</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.chapter-btn').forEach(btn => {
+        btn.addEventListener('click', () => startUnitTest(Number(btn.dataset.unit)));
+      });
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function ensureStudentReady() {
+      const s = saveStudent();
+      if (!s.name) {
+        s.name = 'Student';
+        $('studentName').value = s.name;
+      }
+      if (!s.roll) {
+        s.roll = 'N/A';
+        $('studentRoll').value = s.roll;
+      }
+      saveStudent();
+      return s;
+    }
+
+    function startUnitTest(unitNum) {
+      ensureStudentReady();
+      const u = CHEM_DATA.find(x => x.num === unitNum);
+      if (!u) return;
+      let qs = u.mcqs.map((m, idx) => ({
+        unitNum: u.num,
+        unitShort: u.short,
+        q: m.q,
+        opts: m.opts,
+        ans: m.ans,
+        origNum: idx + 1
+      }));
+      if ($('shuffleOpt').checked) qs = shuffle(qs);
+      beginQuiz({
+        id: 'unit_' + u.num,
+        title: u.unit + ' (20 Marks)',
+        questions: qs,
+        durationSec: 20 * 60
+      });
+    }
+
+    function startFullTest() {
+      ensureStudentReady();
+      let qs = [];
+      CHEM_DATA.forEach(u => {
+        u.mcqs.forEach((m, idx) => {
+          qs.push({
+            unitNum: u.num,
+            unitShort: u.short,
+            q: m.q,
+            opts: m.opts,
+            ans: m.ans,
+            origNum: idx + 1
+          });
+        });
+      });
+      if ($('shuffleOpt').checked) qs = shuffle(qs);
+      beginQuiz({
+        id: 'full_200',
+        title: 'Complete 200 MCQ Test (All 10 Chapters)',
+        questions: qs,
+        durationSec: 180 * 60
+      });
+    }
+
+    function beginQuiz(test) {
+      stopTimer();
+      state.activeTest = test;
+      state.answers = new Array(test.questions.length).fill(null);
+      state.marked = new Array(test.questions.length).fill(false);
+      state.currentIndex = 0;
+      state.secondsLeft = test.durationSec;
+      state.elapsedSec = 0;
+
+      const s = saveStudent();
+      $('quizTitle').textContent = test.title;
+      $('quizMeta').textContent = `${s.name} • Roll: ${s.roll}${s.cls ? ' • ' + s.cls : ''} • ${state.mode === 'exam' ? 'Exam Mode' : 'Practice Mode'}`;
+      $('palettePanel').classList.add('hidden');
+
+      showView('viewQuiz');
+      renderQuestion();
+      startTimer();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      if (m >= 60) {
+        const h = Math.floor(m / 60);
+        const rm = m % 60;
+        return `${h}:${String(rm).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        state.elapsedSec++;
+        if (state.mode === 'exam') {
+          state.secondsLeft = Math.max(0, state.secondsLeft - 1);
+          updateTimerUI();
+          if (state.secondsLeft === 0) {
+            stopTimer();
+            showToast('Time up! Auto-submitting test...');
+            finalizeTest();
+          }
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const chip = $('timerChip');
+      if (state.mode === 'exam') {
+        chip.textContent = formatTime(state.secondsLeft);
+        chip.style.borderColor = state.secondsLeft <= 60 ? 'var(--error)' : 'var(--border)';
+        chip.style.color = state.secondsLeft <= 60 ? 'var(--error)' : 'var(--foreground)';
+      } else {
+        chip.textContent = '⏱ ' + formatTime(state.elapsedSec);
+        chip.style.borderColor = 'var(--border)';
+        chip.style.color = 'var(--foreground)';
+      }
+    }
+
+    function renderQuestion() {
+      const t = state.activeTest;
+      const idx = state.currentIndex;
+      const item = t.questions[idx];
+      const total = t.questions.length;
+      const chosen = state.answers[idx];
+      const answeredCount = state.answers.filter(a => a !== null).length;
+      const markedCount = state.marked.filter(Boolean).length;
+
+      $('qBadge').textContent = `Q${idx + 1} / ${total}`;
+      $('qText').textContent = item.q;
+      $('unitPill').textContent = `Unit ${item.unitNum}: ${item.unitShort}`;
+      $('statsInline').textContent = `Answered: ${answeredCount}/${total} • Marked: ${markedCount}`;
+      $('progressBar').style.width = `${Math.round((answeredCount / total) * 100)}%`;
+
+      const list = $('optionsList');
+      list.innerHTML = item.opts.map((opt, oi) => {
+        const isSelected = chosen === oi;
+        let cls = 'border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]';
+        let extra = '';
+        if (state.mode === 'practice' && chosen !== null) {
+          if (oi === item.ans) {
+            cls = 'border-[var(--success)] bg-[var(--content)]';
+            extra = '<span class="ml-auto text-xs font-semibold text-[var(--success)]">✓ Correct</span>';
+          } else if (isSelected && oi !== item.ans) {
+            cls = 'border-[var(--error)] bg-[var(--content)]';
+            extra = '<span class="ml-auto text-xs font-semibold text-[var(--error)]">✗ Wrong</span>';
+          }
+        } else if (isSelected) {
+          cls = 'border-[var(--primary)] bg-[var(--content)] ring-1 ring-[var(--primary)]';
+          extra = '<span class="ml-auto text-xs font-semibold text-[var(--primary)]">Selected</span>';
+        }
+        return `
+          <button type="button" data-opt="${oi}" class="opt-btn w-full text-left px-3.5 py-3 rounded-xl border ${cls} transition flex items-start gap-3 cursor-pointer">
+            <span class="w-6 h-6 rounded-md border border-[var(--border)] bg-[var(--background)] inline-flex items-center justify-center text-xs font-mono font-semibold shrink-0 mt-0.5">${LETTERS[oi]}</span>
+            <span class="text-sm leading-snug min-w-0 break-words">${esc(opt)}</span>
+            ${extra}
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const oi = Number(btn.dataset.opt);
+          state.answers[idx] = oi;
+          renderQuestion();
+        });
+      });
+
+      const fb = $('practiceFeedback');
+      if (state.mode === 'practice' && chosen !== null) {
+        fb.classList.remove('hidden');
+        if (chosen === item.ans) {
+          fb.style.borderColor = 'var(--success)';
+          fb.style.color = 'var(--success)';
+          fb.textContent = `Shabaash! Correct answer: (${LETTERS[item.ans]}) ${item.opts[item.ans]}`;
+        } else {
+          fb.style.borderColor = 'var(--error)';
+          fb.style.color = 'var(--error)';
+          fb.textContent = `Galat. Correct answer is (${LETTERS[item.ans]}) ${item.opts[item.ans]}`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      $('prevBtn').disabled = idx === 0;
+      $('nextBtn').textContent = idx === total - 1 ? 'Review & Submit →' : 'Next →';
+      $('markBtn').textContent = state.marked[idx] ? '★ Marked' : 'Mark for Review';
+      $('markBtn').style.background = state.marked[idx] ? 'var(--content)' : 'transparent';
+      $('markBtn').style.color = state.marked[idx] ? 'var(--warning)' : 'var(--foreground)';
+
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = $('paletteGrid');
+      const total = state.activeTest.questions.length;
+      grid.innerHTML = Array.from({ length: total }, (_, i) => {
+        const isCurr = i === state.currentIndex;
+        const isAns = state.answers[i] !== null;
+        const isMark = state.marked[i];
+        let style = 'background: var(--content); color: var(--foreground); border-color: var(--border);';
+        if (isMark) style = 'background: var(--warning); color: #111; border-color: var(--warning);';
+        else if (isAns) style = 'background: var(--success); color: #fff; border-color: var(--success);';
+        const ring = isCurr ? 'ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]' : '';
+        return `<button type="button" data-jump="${i}" class="w-8 h-8 rounded-md border text-xs font-mono font-semibold cursor-pointer ${ring}" style="${style}">${i + 1}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentIndex = Number(btn.dataset.jump);
+          renderQuestion();
+        });
+      });
+    }
+
+    function openSubmitModal() {
+      const total = state.activeTest.questions.length;
+      const ans = state.answers.filter(a => a !== null).length;
+      const skip = total - ans;
+      const mark = state.marked.filter(Boolean).length;
+      $('submitSummaryText').textContent = `Answered: ${ans} | Skipped: ${skip} | Marked for Review: ${mark}. Submit karne ke baad score aur chapter-wise report ban jayegi.`;
+      $('submitModal').classList.remove('hidden');
+    }
+
+    function finalizeTest() {
+      stopTimer();
+      $('submitModal').classList.add('hidden');
+      const t = state.activeTest;
+      const s = saveStudent();
+      let correct = 0, wrong = 0, skipped = 0;
+      const unitStats = {};
+
+      t.questions.forEach((item, i) => {
+        if (!unitStats[item.unitNum]) {
+          unitStats[item.unitNum] = { num: item.unitNum, short: item.unitShort, correct: 0, total: 0 };
+        }
+        unitStats[item.unitNum].total++;
+        const a = state.answers[i];
+        if (a === null) skipped++;
+        else if (a === item.ans) {
+          correct++;
+          unitStats[item.unitNum].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = t.questions.length;
+      const pct = Math.round((correct / total) * 100);
+      const result = {
+        timestamp: new Date().toISOString(),
+        dateLabel: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        studentName: s.name,
+        studentRoll: s.roll,
+        studentClass: s.cls,
+        testId: t.id,
+        testTitle: t.title,
+        mode: state.mode,
+        correct,
+        wrong,
+        skipped,
+        total,
+        pct,
+        elapsedSec: state.elapsedSec,
+        unitStats: Object.values(unitStats).sort((a, b) => a.num - b.num),
+        questions: t.questions,
+        answers: state.answers.slice(),
+        marked: state.marked.slice()
+      };
+
+      state.lastResult = result;
+      state.reviewFilter = 'all';
+
+      // Persist summary into History
+      const history = getHistory();
+      history.unshift({
+        timestamp: result.timestamp,
+        dateLabel: result.dateLabel,
+        studentName: result.studentName,
+        studentRoll: result.studentRoll,
+        studentClass: result.studentClass,
+        testId: result.testId,
+        testTitle: result.testTitle,
+        mode: result.mode,
+        correct: result.correct,
+        wrong: result.wrong,
+        skipped: result.skipped,
+        total: result.total,
+        pct: result.pct,
+        elapsedSec: result.elapsedSec
+      });
+      saveHistory(history);
+
+      renderResult(result);
+      showView('viewResult');
+    }
+
+    function gradeFor(pct) {
+      if (pct >= 90) return { label: 'A1 • Excellent', color: 'var(--success)' };
+      if (pct >= 75) return { label: 'A2 • Very Good', color: 'var(--success)' };
+      if (pct >= 60) return { label: 'B • Good', color: 'var(--primary)' };
+      if (pct >= 40) return { label: 'C • Needs Revision', color: 'var(--warning)' };
+      return { label: 'D • Practice More', color: 'var(--error)' };
+    }
+
+    function renderResult(res) {
+      $('resTitle').textContent = res.testTitle;
+      $('resStudentMeta').textContent = `${res.studentName} • Roll: ${res.studentRoll}${res.studentClass ? ' • ' + res.studentClass : ''} • ${res.dateLabel}`;
+      $('resScoreBig').textContent = `${res.correct} / ${res.total} (${res.pct}%)`;
+      const g = gradeFor(res.pct);
+      const gb = $('resGradeBadge');
+      gb.textContent = g.label;
+      gb.style.borderColor = g.color;
+      gb.style.color = g.color;
+
+      $('kpiCorrect').textContent = res.correct;
+      $('kpiWrong').textContent = res.wrong;
+      $('kpiSkipped').textContent = res.skipped;
+      const mins = Math.floor(res.elapsedSec / 60);
+      const secs = res.elapsedSec % 60;
+      $('kpiTime').textContent = `${mins}m ${secs}s`;
+
+      // Breakdown bars
+      const bd = $('chapterBreakdown');
+      bd.innerHTML = res.unitStats.map(u => {
+        const upct = Math.round((u.correct / u.total) * 100);
+        const col = upct >= 75 ? 'var(--success)' : upct >= 50 ? 'var(--warning)' : 'var(--error)';
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium truncate">Unit ${u.num}: ${esc(u.short)}</span>
+              <span class="font-mono tabular-nums shrink-0">${u.correct}/${u.total} (${upct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${upct}%; background:${col};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const weak = res.unitStats.filter(u => (u.correct / u.total) < 0.6).map(u => 'Unit ' + u.num);
+      $('weakAreaHint').textContent = weak.length ? `Focus on: ${weak.join(', ')}` : 'Strong performance across all tested units!';
+
+      renderReview();
+    }
+
+    function renderReview() {
+      const res = state.lastResult;
+      if (!res) return;
+      document.querySelectorAll('.rev-filter').forEach(btn => {
+        const active = btn.dataset.filter === state.reviewFilter;
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+        btn.style.color = active ? 'var(--primary)' : 'var(--foreground)';
+      });
+
+      const items = res.questions.map((q, i) => ({ q, i, a: res.answers[i], m: res.marked[i] }))
+        .filter(({ q, a, m }) => {
+          if (state.reviewFilter === 'wrong') return a !== null && a !== q.ans;
+          if (state.reviewFilter === 'skipped') return a === null;
+          if (state.reviewFilter === 'marked') return m;
+          return true;
+        });
+
+      const list = $('reviewList');
+      if (!items.length) {
+        list.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-4 text-center">Is filter mein koi question nahi hai.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map(({ q, i, a, m }) => {
+        const isCorrect = a === q.ans;
+        const isSkip = a === null;
+        const tagText = isSkip ? 'Skipped' : isCorrect ? 'Correct ✓' : 'Wrong ✗';
+        const tagCol = isSkip ? 'var(--warning)' : isCorrect ? 'var(--success)' : 'var(--error)';
+        const yourAns = isSkip ? 'Not answered' : `(${LETTERS[a]}) ${esc(q.opts[a])}`;
+        return `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono font-semibold">Q${i + 1} • Unit ${q.unitNum}: ${esc(q.unitShort)}</span>
+              <span class="font-semibold px-2 py-0.5 rounded-full border" style="border-color:${tagCol}; color:${tagCol};">${tagText}${m ? ' • ★' : ''}</span>
+            </div>
+            <p class="text-sm chem-text">${esc(q.q)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs pt-1">
+              <div><span class="text-[var(--muted-foreground)]">Your answer: </span><span class="font-medium">${yourAns}</span></div>
+              <div><span class="text-[var(--muted-foreground)]">Correct answer: </span><span class="font-semibold text-[var(--success)]">(${LETTERS[q.ans]}) ${esc(q.opts[q.ans])}</span></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function csvEscape(v) {
+      const s = String(v == null ? '' : v);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportLastResultCsv() {
+      const r = state.lastResult;
+      if (!r) return;
+      const rows = [
+        ['Student Name', r.studentName],
+        ['Roll Number', r.studentRoll],
+        ['Class / Section', r.studentClass || ''],
+        ['Test', r.testTitle],
+        ['Date', r.dateLabel],
+        ['Score', `${r.correct} / ${r.total}`],
+        ['Percentage', `${r.pct}%`],
+        ['Correct', r.correct],
+        ['Wrong', r.wrong],
+        ['Skipped', r.skipped],
+        ['Time Taken (sec)', r.elapsedSec],
+        [],
+        ['Q#', 'Unit', 'Question', 'Student Answer', 'Correct Answer', 'Status']
+      ];
+      r.questions.forEach((q, i) => {
+        const a = r.answers[i];
+        const status = a === null ? 'Skipped' : a === q.ans ? 'Correct' : 'Wrong';
+        rows.push([
+          i + 1,
+          `Unit ${q.unitNum}: ${q.unitShort}`,
+          q.q,
+          a === null ? '' : `(${LETTERS[a]}) ${q.opts[a]}`,
+          `(${LETTERS[q.ans]}) ${q.opts[q.ans]}`,
+          status
+        ]);
+      });
+      const safeName = (r.studentName || 'student').replace(/[^A-Za-z0-9]+/g, '_');
+      downloadCsv(`Chem12_${r.testId}_${safeName}.csv`, rows);
+      showToast('CSV downloaded! Excel ya Google Sheets mein kholein.');
+    }
+
+    function copyWhatsappSummary() {
+      const r = state.lastResult;
+      if (!r) return;
+      const weak = r.unitStats.filter(u => (u.correct / u.total) < 0.6).map(u => `Unit ${u.num} (${u.correct}/${u.total})`);
+      const txt = [
+        `📊 CBSE Class 12 Chemistry Result`,
+        `Student: ${r.studentName} (Roll: ${r.studentRoll})`,
+        `Test: ${r.testTitle}`,
+        `Score: ${r.correct}/${r.total} (${r.pct}%) | Correct: ${r.correct}, Wrong: ${r.wrong}, Skipped: ${r.skipped}`,
+        `Time: ${Math.floor(r.elapsedSec / 60)}m ${r.elapsedSec % 60}s`,
+        weak.length ? `Needs Revision: ${weak.join(', ')}` : `Remark: Great performance!`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('WhatsApp summary copied!'));
+      } else {
+        showToast('Copy not supported here — use Download CSV.');
+      }
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      $('historyBadge').textContent = list.length;
+      $('histTotal').textContent = list.length;
+      if (!list.length) {
+        $('histAvg').textContent = '0%';
+        $('histBest').textContent = '0%';
+        $('historyTableBody').innerHTML = '';
+        $('historyEmpty').classList.remove('hidden');
+        return;
+      }
+      $('historyEmpty').classList.add('hidden');
+      const avg = Math.round(list.reduce((s, x) => s + x.pct, 0) / list.length);
+      const best = Math.max(...list.map(x => x.pct));
+      $('histAvg').textContent = avg + '%';
+      $('histBest').textContent = best + '%';
+
+      $('historyTableBody').innerHTML = list.map(h => `
+        <tr class="border-b border-[var(--border)]">
+          <td class="py-2 pr-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(h.dateLabel)}</td>
+          <td class="py-2 pr-3 font-medium">${esc(h.studentName)} <span class="text-[var(--muted-foreground)]">(${esc(h.studentRoll)})</span></td>
+          <td class="py-2 pr-3">${esc(h.testTitle)}</td>
+          <td class="py-2 pr-3 capitalize text-[var(--muted-foreground)]">${esc(h.mode)}</td>
+          <td class="py-2 pr-3 text-right font-mono tabular-nums">${h.correct}/${h.total}</td>
+          <td class="py-2 text-right font-mono tabular-nums font-semibold" style="color:${h.pct >= 75 ? 'var(--success)' : h.pct >= 40 ? 'var(--warning)' : 'var(--error)'}">${h.pct}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportAllHistoryCsv() {
+      const list = getHistory();
+      if (!list.length) return showToast('Export karne ke liye koi attempt nahi hai.');
+      const rows = [['Date', 'Student Name', 'Roll Number', 'Class', 'Test', 'Mode', 'Correct', 'Wrong', 'Skipped', 'Total', 'Percentage', 'Time (sec)']];
+      list.forEach(h => rows.push([h.dateLabel, h.studentName, h.studentRoll, h.studentClass || '', h.testTitle, h.mode, h.correct, h.wrong, h.skipped, h.total, h.pct + '%', h.elapsedSec]));
+      downloadCsv('CBSE_Chem12_All_Students_Analysis.csv', rows);
+      showToast('All attempts CSV downloaded!');
+    }
+
+    // Bind events
+    $('navHomeBtn').addEventListener('click', () => { renderHome(); showView('viewHome'); });
+    $('navHistoryBtn').addEventListener('click', () => { renderHistory(); showView('viewHistory'); });
+    $('modeExamBtn').addEventListener('click', () => { state.mode = 'exam'; updateModeUI(); });
+    $('modePracticeBtn').addEventListener('click', () => { state.mode = 'practice'; updateModeUI(); });
+    $('startFullBtn').addEventListener('click', startFullTest);
+    $('togglePaletteBtn').addEventListener('click', () => $('palettePanel').classList.toggle('hidden'));
+    $('openSubmitModalBtn').addEventListener('click', openSubmitModal);
+    $('cancelSubmitBtn').addEventListener('click', () => $('submitModal').classList.add('hidden'));
+    $('confirmSubmitBtn').addEventListener('click', finalizeTest);
+    $('prevBtn').addEventListener('click', () => {
+      if (state.currentIndex > 0) { state.currentIndex--; renderQuestion(); }
+    });
+    $('nextBtn').addEventListener('click', () => {
+      if (state.currentIndex < state.activeTest.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        openSubmitModal();
+      }
+    });
+    $('clearAnsBtn').addEventListener('click', () => {
+      state.answers[state.currentIndex] = null;
+      renderQuestion();
+    });
+    $('markBtn').addEventListener('click', () => {
+      state.marked[state.currentIndex] = !state.marked[state.currentIndex];
+      renderQuestion();
+    });
+    $('exportCsvBtn').addEventListener('click', exportLastResultCsv);
+    $('copySummaryBtn').addEventListener('click', copyWhatsappSummary);
+    $('printBtn').addEventListener('click', () => window.print());
+    $('retakeBtn').addEventListener('click', () => {
+      if (state.lastResult && state.lastResult.testId === 'full_200') startFullTest();
+      else if (state.lastResult) startUnitTest(Number(state.lastResult.testId.replace('unit_', '')));
+    });
+    document.querySelectorAll('.rev-filter').forEach(btn => {
+      btn.addEventListener('click', () => { state.reviewFilter = btn.dataset.filter; renderReview(); });
+    });
+    $('exportAllHistoryBtn').addEventListener('click', exportAllHistoryCsv);
+    $('clearHistoryBtn').addEventListener('click', () => {
+      saveHistory([]);
+      renderHistory();
+      showToast('Saved history cleared.');
+    });
+
+    // Init
+    loadStudent();
+    updateModeUI();
+    renderHome();
+  </script>
+</body>
+</html>
